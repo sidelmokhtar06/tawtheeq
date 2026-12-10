@@ -46,6 +46,9 @@
           <button class="icon-btn" type="button" id="toVerify" data-i18n-aria="verify_title">
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="#EDE8DC" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="#EDE8DC" stroke-width="1.8" stroke-linecap="round"/><path d="M8.3 11.2l1.9 1.9 3.6-3.8" fill="none" stroke="#E8C27A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
+          <button class="icon-btn" type="button" id="installBtn" data-i18n-aria="install" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 16v3h14v-3" fill="none" stroke="#E8C27A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
           <button class="lang" type="button" id="langBtn" aria-label="Changer de langue">ع</button>
         </div>
       </div>
@@ -193,6 +196,7 @@
         <span class="h" data-i18n="vdrop_h"></span>
       </label>
       <p class="ios-hint" id="iosHintV" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#E8C27A" stroke-width="1.8"/><path d="M12 11v5M12 8v.5" stroke="#E8C27A" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="ios_hint_v"></span></p>
+      <details class="vlink"><summary data-i18n="v_or_link"></summary><textarea class="field" id="vlink" rows="3" dir="auto" spellcheck="false" data-i18n-aria="v_or_link" placeholder="https://…"></textarea></details>
       <p class="err" id="verifyErr" role="alert"></p>
       <div class="foot">
         <button class="cta" type="button" id="verifyBtn"><span data-i18n="verify_btn"></span></button>
@@ -237,6 +241,7 @@
         <div class="verdict-alt" id="resAlt"></div>
       </div>
       <ul class="glass checks" id="resChecks"></ul>
+      <div class="glass" id="resText" hidden style="padding:18px 20px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.55;overflow-wrap:anywhere"></div>
       <p class="ios-hint" id="iosRed" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#E8C27A" stroke-width="1.8"/><path d="M12 11v5M12 8v.5" stroke="#E8C27A" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="ios_red"></span></p>
       <details class="vproof"><summary data-i18n="see_proof"></summary><div class="diff" id="resDiff"></div></details>
       <div class="foot">

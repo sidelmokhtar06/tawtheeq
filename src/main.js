@@ -17,6 +17,7 @@ import QRCode from 'qrcode';
       ios_conv: 'L\'iPhone a converti cette photo. Pour la vérifier plus tard, choisissez-la exactement de la même façon.',
       ios_red: 'Sur iPhone, une photo choisie depuis Photos peut être convertie. Si c\'est bien la même photo, réessayez via « Choisir un fichier ».',
       privacy_b: 'Votre fichier ne quitte jamais ce téléphone.', privacy_s: "Seule l'empreinte SHA-256 est enregistrée.",
+      install: "Installer l'application", install_ios: "Touchez Partager, puis « Sur l'écran d'accueil ».",
       katib_name: 'AL-KĀTIB · الكاتب', bubble: "Pas de fichier ? Je rédige l'accord pour vous.",
       seal_btn: 'Sceller', seal_pred: 'Sceller mon pronostic',
       err_nofile: "Choisissez d'abord un fichier.", err_notext: 'Écrivez au moins votre n°1.',
@@ -60,7 +61,12 @@ import QRCode from 'qrcode';
       c_title_txt: 'Lisez ce texte. S\'il est juste, confirmez.', c_sub_txt: 'Après confirmation, personne ne pourra le changer : ni vous, ni l\'autre personne.', c_btn_txt: 'Confirmer ce texte',
       err_mismatch: 'Ce n\'est pas le même fichier. Le sceau reste ouvert.', err_expired: 'Ce sceau a expiré : personne n\'a confirmé à temps.', err_link: 'Lien invalide ou incomplet.',
       err_net: 'Connexion impossible. Vérifiez internet et réessayez.', busy: 'Un instant…',
-      copy_proof: 'Copier mon lien de preuve', test_reveal: 'Tester la révélation', copied: 'Lien copié', hashing: 'Calcul de l\'empreinte…'
+      copy_proof: 'Copier mon lien de preuve', test_reveal: 'Tester la révélation', copied: 'Lien copié', hashing: 'Calcul de l\'empreinte…',
+      verify_now: 'Vérifier maintenant', txt_keep: 'Gardez le message WhatsApp ou le lien de preuve : c\'est votre preuve.',
+      v_or_link: 'Accord écrit ? Collez le lien ou le message WhatsApp', err_vlink: 'Lien de preuve invalide ou incomplet.',
+      ok1_txt: 'Même texte, mot pour mot', ok1s_txt: 'Pas une lettre n\'a changé.', bad1s_txt: 'Une seule lettre suffit à tout changer.',
+      bad2_txt: 'Ce n\'est pas le texte scellé', bad3_txt: 'Demandez le lien original', bad3s_txt: 'Le bon lien donnera INTACT, en vert.',
+      yours_lbl_txt: 'Votre texte · calculée sur cet appareil'
     },
     ar: {
       headline: 'وثّقه. <em>لن يستطيع أحد</em> تغييره.',
@@ -75,6 +81,7 @@ import QRCode from 'qrcode';
       ios_conv: 'حوّل الآيفون هذه الصورة. للتحقق لاحقًا، اخترها بنفس الطريقة تمامًا.',
       ios_red: 'على الآيفون، قد تُحوَّل الصورة المختارة من «الصور». إن كانت نفس الصورة، أعد المحاولة عبر «الملفات».',
       privacy_b: 'ملفك لا يغادر هذا الهاتف أبدًا.', privacy_s: 'تُحفظ بصمة SHA-256 فقط.',
+      install: 'تثبيت التطبيق', install_ios: 'اضغط مشاركة، ثم « إضافة إلى الشاشة الرئيسية ».',
       katib_name: 'الكاتب · AL-KĀTIB', bubble: 'لا يوجد ملف؟ أكتب لك الاتفاق.',
       seal_btn: 'وثّق', seal_pred: 'وثّق توقّعي',
       err_nofile: 'اختر ملفًا أولاً.', err_notext: 'اكتب على الأقل المشروع الأول.',
@@ -118,7 +125,12 @@ import QRCode from 'qrcode';
       c_title_txt: 'اقرأ هذا النص. إن كان صحيحًا فأكّده.', c_sub_txt: 'بعد التأكيد لا يستطيع أحد تغييره: لا أنت ولا الطرف الآخر.', c_btn_txt: 'أكّد هذا النص',
       err_mismatch: 'ليس نفس الملف. الختم ما زال مفتوحًا.', err_expired: 'انتهت مهلة هذا الختم.', err_link: 'رابط غير صالح.',
       err_net: 'تعذّر الاتصال. تحقق من الإنترنت وأعد المحاولة.', busy: 'لحظة…',
-      copy_proof: 'انسخ رابط الإثبات', test_reveal: 'جرّب الكشف', copied: 'تم نسخ الرابط', hashing: 'جارٍ حساب البصمة…'
+      copy_proof: 'انسخ رابط الإثبات', test_reveal: 'جرّب الكشف', copied: 'تم نسخ الرابط', hashing: 'جارٍ حساب البصمة…',
+      verify_now: 'تحقّق الآن', txt_keep: 'احتفظ برسالة واتساب أو رابط الإثبات: إنه دليلك.',
+      v_or_link: 'اتفاق مكتوب؟ الصق الرابط أو رسالة واتساب', err_vlink: 'رابط الإثبات غير صالح أو ناقص.',
+      ok1_txt: 'نفس النص، كلمة بكلمة', ok1s_txt: 'لم يتغيّر حرف واحد.', bad1s_txt: 'حرف واحد يكفي لتغيير كل شيء.',
+      bad2_txt: 'هذا ليس النص الموثّق', bad3_txt: 'اطلب الرابط الأصلي', bad3s_txt: 'الرابط الصحيح سيظهر سليمًا، بالأخضر.',
+      yours_lbl_txt: 'نصّك · محسوبة على هذا الجهاز'
     }
   };
   let lang = 'fr';
@@ -160,12 +172,12 @@ import QRCode from 'qrcode';
 
   // Small confirmation message at the bottom of the phone.
   let toastTimer = null;
-  function toast(text) {
+  function toast(text, ms = 2200) {
     const el = $('toast');
     el.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#4BE3A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' + esc(text);
     el.classList.add('on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('on'), 2200);
+    toastTimer = setTimeout(() => el.classList.remove('on'), ms);
   }
 
   // ---------- Supabase (only the publishable key: every write goes through the 4 checked functions) ----------
@@ -226,6 +238,18 @@ import QRCode from 'qrcode';
     if (state.lastLocal && state.deal) paintResult(false);
   }
   $('langBtn').addEventListener('click', () => { lang = other(); applyLang(); });
+
+  // ---------- install (PWA): Chrome/Android get the real prompt, iPhone gets the Share hint ----------
+  const installBtn = $('installBtn');
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  let installEvt = null;
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; if (!standalone) installBtn.hidden = false; });
+  addEventListener('appinstalled', () => { installEvt = null; installBtn.hidden = true; });
+  if (isIOS && !standalone) installBtn.hidden = false;
+  installBtn.addEventListener('click', async () => {
+    if (installEvt) { installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; installBtn.hidden = true; }
+    else toast(t('install_ios'), 6000);
+  });
 
   // ---------- navigation (also reachable by #hash, e.g. #result or #table) ----------
   const SCREENS = [['home', 'Sceller'], ['verify', 'Vérifier'], ['katib', 'Al-Kātib'], ['table', 'Écran de la table']];
@@ -508,10 +532,14 @@ import QRCode from 'qrcode';
     $('lockChip').textContent = pred ? t('pred_chip') : t('locked_chip');
     $('lockCode').textContent = d.code;
     $('lockedTitle').textContent = pred ? t('pred_title') : t('locked_title');
-    $('lockedLine').textContent = t(pred ? 'pred_line' : 'locked_line', { t: utcTime(d.lockedAt) });
-    $('predBox').classList.toggle('in', pred && !!d.text);
+    // A written deal (loan, sale…) has no file: its proof is the text + salt, carried by a link.
+    const txt = !!d.text && !!d.salt;
+    $('lockedLine').textContent = t(pred ? 'pred_line' : 'locked_line', { t: utcTime(d.lockedAt) }) + (txt && !pred ? ' ' + t('txt_keep') : '');
+    $('predBox').classList.toggle('in', txt);
     $('predText').textContent = d.text || '';
-    $('lockToVerify').style.display = pred ? 'none' : '';
+    $('testReveal').dataset.i18n = pred ? 'test_reveal' : 'verify_now';
+    $('testReveal').textContent = t($('testReveal').dataset.i18n);
+    $('lockToVerify').style.display = pred || txt ? 'none' : '';
     const rows = [[t('f_hash'), d.hash], [t('f_chain'), d.chain], d.salt ? [t('f_salt'), d.salt] : null].filter(Boolean);
     $('facts').innerHTML = rows.map(([k, v]) => '<div><dt>' + k + '</dt><dd class="ltr">' + v + '</dd></div>').join('');
   }
@@ -525,6 +553,8 @@ import QRCode from 'qrcode';
     if (animate) buzz([30, 60, 90]);
   }
   $('lockToVerify').addEventListener('click', () => openVerify());
+  // An agreement's lines; the first two (titles FR + AR) in gold.
+  function textHTML(text) { return text.split('\n').map((l, i) => '<div dir="auto"' + (i < 2 ? ' style="font-weight:600;color:var(--gold)"' : '') + '>' + esc(l) + '</div>').join(''); }
   // The proof link carries the text and salt after "#": that part never reaches a server.
   function proofLink(d) { return APP_URL + '?verify=' + d.code + '#s=' + d.salt + '&p=' + encodeURIComponent(d.text); }
   $('copyProof').addEventListener('click', () => {
@@ -541,7 +571,7 @@ import QRCode from 'qrcode';
     try {
       const local = await sha256Text(salt + '|' + text);
       const res = await rpc('verify_hash', { p_code: code, p_sha256: local });
-      state.deal = dealFromRow(Object.assign({ short_code: code }, res));
+      state.deal = dealFromRow(Object.assign({ short_code: code }, res), { salt, text });
       state.lastLocal = local;
       paintResult(true);
     } catch (e) {
@@ -565,9 +595,31 @@ import QRCode from 'qrcode';
     $('vname').textContent = vFile ? vFile.name + ' · ' + fmtSize(vFile.size) : t('vdrop_t');
     $('vdrop').classList.toggle('has', !!vFile);
   });
+  // Reads a proof link (or a whole WhatsApp message holding one): the share link (#s=&b=) or the proof link (#s=&p=).
+  function parseProof(raw) {
+    const m = raw.match(/https?:\/\/\S+/);
+    if (!m) return null;
+    try {
+      const u = new URL(m[0]);
+      const h = new URLSearchParams(u.hash.slice(1));
+      const salt = h.get('s');
+      const text = h.get('p') !== null ? h.get('p') : h.get('b') ? unb64u(h.get('b')) : null;
+      const code = (u.searchParams.get('verify') || u.searchParams.get('code') || '').trim().toUpperCase();
+      return salt && text ? { code, salt, text } : null;
+    } catch (e) { return null; }
+  }
   $('verifyBtn').addEventListener('click', async () => {
-    const code = $('vcode').value.trim().toUpperCase();
+    let code = $('vcode').value.trim().toUpperCase();
     $('verifyErr').textContent = '';
+    const raw = $('vlink').value.trim();
+    if (raw) {
+      const p = parseProof(raw);
+      if (!p) return ($('verifyErr').textContent = t('err_vlink'));
+      code = p.code || code;
+      if (!code) return ($('verifyErr').textContent = t('err_code'));
+      $('vcode').value = code;
+      return revealProof(code, p.salt, p.text);
+    }
     if (!code) return ($('verifyErr').textContent = t('err_code'));
     if (!vFile) return ($('verifyErr').textContent = t('err_vfile'));
     const btn = $('verifyBtn');
@@ -607,13 +659,17 @@ import QRCode from 'qrcode';
     $('resWord').textContent = ok ? t('intact') : t('modified');
     $('resAlt').textContent = ok ? T[other()].intact : T[other()].modified;
     const date = d.at.toISOString().slice(0, 10).split('-').reverse().join('/');
+    const isTxt = !!d.text;                                       // verified from a link, not a file
+    const w = (k) => t(isTxt && T[lang][k + '_txt'] ? k + '_txt' : k);
     const items = ok
-      ? [[ICON_OK, t('ok1'), t('ok1s')], [ICON_OK, t('ok2', { d: date, t: hhmm(d.at) }), t('ok2s')], [ICON_OK, d.lockedAt ? t('ok3a') : t('ok3b'), d.lockedAt ? t('ok3s') : '']]
-      : [[ICON_BAD, t('bad1', { n: diffCount }), t('bad1s')], [ICON_BAD, t('bad2'), t('bad2s')], [ICON_GO, t('bad3'), t('bad3s')]];
+      ? [[ICON_OK, w('ok1'), w('ok1s')], [ICON_OK, t('ok2', { d: date, t: hhmm(d.at) }), t('ok2s')], [ICON_OK, d.lockedAt ? t('ok3a') : t('ok3b'), d.lockedAt ? t('ok3s') : '']]
+      : [[ICON_BAD, t('bad1', { n: diffCount }), w('bad1s')], [ICON_BAD, w('bad2'), t('bad2s')], [ICON_GO, w('bad3'), w('bad3s')]];
     $('resChecks').innerHTML = items.map(([ic, a, b]) => '<li><span class="ic">' + ic + '</span><div>' + a + (b ? '<small>' + b + '</small>' : '') + '</div></li>').join('');
+    $('resText').hidden = !(isTxt && ok);
+    $('resText').innerHTML = isTxt && ok ? textHTML(d.text) : '';
     $('resDiff').innerHTML =
       '<div><div class="lbl">' + t('sealed_lbl') + '</div><div class="hx">' + (ok ? d.hash : paint(d.hash, local)) + '</div></div>' +
-      '<div><div class="lbl">' + t('yours_lbl') + '</div><div class="hx">' + (ok ? local : paint(local, d.hash)) + '</div></div>';
+      '<div><div class="lbl">' + w('yours_lbl') + '</div><div class="hx">' + (ok ? local : paint(local, d.hash)) + '</div></div>';
     if (animate) { show('result'); buzz(ok ? 30 : [60, 40, 60]); }
   }
 
@@ -908,7 +964,7 @@ import QRCode from 'qrcode';
     });
     $('cText').hidden = !isText;
     $('cdrop').hidden = isText;
-    $('cText').innerHTML = isText ? tx.text.split('\n').map((l, i) => '<div dir="auto"' + (i < 2 ? ' style="font-weight:600;color:var(--gold)"' : '') + '>' + esc(l) + '</div>').join('') : '';
+    $('cText').innerHTML = isText ? textHTML(tx.text) : '';
     show('confirm');
     if (isExpired(state.deal) || row.status === 'EXPIRED') $('cErr').textContent = t('err_expired');
   }
