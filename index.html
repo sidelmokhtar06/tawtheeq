@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0D1C">
+<link rel="icon" type="image/png" href="/icon-32.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<title>Tawtheeq · توثيق</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Reem+Kufi:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+</head>
+<body>
+
+
+<div class="stage">
+  <aside class="index" aria-label="Écrans du prototype">
+    <div style="display:flex;gap:14px;align-items:center"><span class="app-icon" data-icon="64"></span><div><h2>توثيق</h2><div class="latin" style="margin-top:10px">TAWTHEEQ</div></div></div>
+    <div class="icon-card"><span class="app-icon" data-icon="40"></span><p>L'icône : un cachet de cire d'or, frappé du <b style="color:var(--gold)">khatam</b> (خاتم, « sceau »), l'étoile à huit branches des sceaux arabes.</p></div>
+    <p>Choisissez une vraie photo : votre navigateur calcule sa vraie empreinte SHA-256 et dessine un sceau unique. Vérifiez ensuite la même photo, puis une autre.</p>
+    <nav id="index"></nav>
+    <div class="note">Tout est réel : l'empreinte est calculée sur votre appareil, seuls les 64 caractères vont dans Supabase.</div>
+  </aside>
+
+  <main class="device" id="device" dir="ltr" lang="fr">
+    <div class="flash" id="flash"></div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="splash" id="splash" aria-hidden="true"><span class="stamp"><span class="app-icon" data-icon="104"></span></span><b>توثيق</b><i>TAWTHEEQ</i></div>
+
+    <!-- HOME -->
+    <section class="screen on" id="home" aria-label="Sceller">
+      <div class="top">
+        <div class="mark"><span class="app-icon" data-icon="30"></span><b lang="ar">توثيق</b><i>TAWTHEEQ</i></div>
+        <div class="top-actions">
+          <button class="icon-btn" type="button" id="toVerify" data-i18n-aria="verify_title">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="#EDE8DC" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="#EDE8DC" stroke-width="1.8" stroke-linecap="round"/><path d="M8.3 11.2l1.9 1.9 3.6-3.8" fill="none" stroke="#E8C27A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="lang" type="button" id="langBtn" aria-label="Changer de langue">ع</button>
+        </div>
+      </div>
+      <div>
+        <h1 class="display" data-i18n-html="headline"></h1>
+        <p class="sub" id="subLine"></p>
+      </div>
+      <div class="seg" role="group" data-i18n-aria="kind_group">
+        <button type="button" data-kind="remise" aria-pressed="true"><b data-i18n="k_remise"></b><small data-i18n-alt="k_remise"></small></button>
+        <button type="button" data-kind="recu" aria-pressed="false"><b data-i18n="k_recu"></b><small data-i18n-alt="k_recu"></small></button>
+        <button type="button" data-kind="pari" aria-pressed="false"><b data-i18n="k_pari"></b><small data-i18n-alt="k_pari"></small></button>
+      </div>
+
+      <label class="glass drop" id="drop" for="file">
+        <input type="file" id="file" data-i18n-aria="pick_file">
+        <div class="halo" aria-hidden="true">
+          <svg width="72" height="72" viewBox="0 0 72 72">
+            <circle class="spin" cx="36" cy="36" r="33" fill="none" stroke="#E8C27A" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <circle cx="36" cy="36" r="24" fill="rgba(232,194,122,.10)" stroke="#3A4170"/>
+            <path d="M36 27V45M27 36H45" stroke="#E8C27A" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="drop-txt">
+          <span class="t" id="promptT"></span>
+          <span class="h" id="promptH"></span>
+          <div class="picked">
+            <span class="name ltr" id="fname">—</span>
+            <span class="hashline ltr" id="fhash"></span>
+          </div>
+        </div>
+      </label>
+
+      <p class="ios-hint" id="iosHint" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#E8C27A" stroke-width="1.8"/><path d="M12 11v5M12 8v.5" stroke="#E8C27A" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="ios_hint"></span></p>
+      <p class="ios-hint warn" id="iosConv" hidden><span data-i18n="ios_conv"></span></p>
+
+      <div class="glass predict" id="predictBox">
+        <span class="t" data-i18n="pari_t"></span>
+        <div class="rank"><b>1</b><input id="p1" autocomplete="off" data-i18n-ph="p_ph"></div>
+        <div class="rank"><b>2</b><input id="p2" autocomplete="off" data-i18n-ph="p_ph"></div>
+        <div class="rank"><b>3</b><input id="p3" autocomplete="off" data-i18n-ph="p_ph"></div>
+        <span class="h" data-i18n="pari_h"></span>
+      </div>
+
+      <div class="privacy">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="#4BE3A0" stroke-width="1.8"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="#4BE3A0" stroke-width="1.8"/></svg>
+        <div><b data-i18n="privacy_b"></b><span data-i18n="privacy_s"></span></div>
+      </div>
+      <p class="err" id="homeErr" role="alert"></p>
+
+      <div class="foot">
+        <div class="bubble"><span class="who" data-i18n="katib_name"></span><p id="bubbleText" data-i18n="bubble"></p></div>
+        <div class="foot-row">
+          <button class="katib-btn" type="button" id="toKatib" data-i18n-aria="katib_name"><span class="mascot idle" id="homeMascot"></span><span class="ping" aria-hidden="true"></span></button>
+          <button class="cta" type="button" id="sealBtn"><span data-i18n="seal_btn"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEALING -->
+    <section class="screen sealing" id="sealing" aria-label="Scellement">
+      <div class="cap" id="sealCap"></div>
+      <div class="scan" id="scanBox" hidden><img id="scanImg" alt=""><span class="beam"></span></div>
+      <div class="seal-wrap glowing" id="mintSeal"></div>
+      <div class="stream ltr" id="stream"></div>
+      <div class="code ltr" id="mintCode"></div>
+    </section>
+
+    <!-- DEAL (waiting) -->
+    <section class="screen" id="deal" aria-label="En attente">
+      <div class="top">
+        <button class="back" type="button" data-go="home"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="back_new"></span></button>
+        <span class="status" id="dealStatus"><i></i><span id="countdown"></span></span>
+      </div>
+      <div class="deal-head">
+        <div class="seal-wrap glowing" id="dealSeal"></div>
+        <div class="deal-meta" id="dealMeta"></div>
+      </div>
+      <ol class="glass timeline" id="timeline"></ol>
+      <div class="pass" id="passBox">
+        <div class="pass-top"><span data-i18n="pass_label"></span><span style="display:flex;align-items:center;gap:6px"><span class="app-icon" data-icon="20"></span><b lang="ar">توثيق</b></span></div>
+        <button class="qr" id="qr" type="button" data-i18n-aria="qr_tap"></button>
+        <div class="code ltr" id="passCode"></div>
+        <div class="tap" data-i18n="qr_tap"></div>
+        <div class="perf" aria-hidden="true"></div>
+        <dl class="pass-meta">
+          <div><dt data-i18n="m_created"></dt><dd class="ltr" id="mCreated"></dd></div>
+          <div><dt data-i18n="m_expires"></dt><dd class="ltr" id="mExpires"></dd></div>
+          <div><dt data-i18n="m_parties"></dt><dd class="ltr" id="mParties"></dd></div>
+        </dl>
+      </div>
+      <a class="ghost" id="waLink" href="https://wa.me/" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="#4BE3A0" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span data-i18n="wa"></span>
+      </a>
+      <div class="expired-box" id="expiredBox">
+        <p data-i18n="expired_line"></p>
+        <button class="cta" type="button" data-go="home" data-i18n="reseal"></button>
+      </div>
+      <button class="sim" type="button" id="simulate" data-i18n="sim"></button>
+      <div class="qr-full" id="qrFull" role="dialog" aria-modal="true">
+        <div class="big" id="qrBig"></div>
+        <div class="code ltr" id="qrCode"></div>
+        <p data-i18n="share_b"></p>
+        <button type="button" id="qrClose" data-i18n="close"></button>
+      </div>
+    </section>
+
+    <!-- LOCKED -->
+    <section class="screen sandy" id="locked" aria-label="Verrouillé">
+      <div class="top">
+        <button class="back" type="button" data-go="home"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="back_new"></span></button>
+        <span class="status"><i></i><span id="lockChip"></span></span>
+      </div>
+      <div class="deal-head">
+        <div class="seal-wrap" id="lockSeal"></div>
+        <div class="deal-code ltr" id="lockCode"></div>
+      </div>
+      <h2 class="locked-title" id="lockedTitle"></h2>
+      <p class="locked-line" id="lockedLine"></p>
+      <div class="pred-box" id="predBox">
+        <p class="pred-text" id="predText"></p>
+        <button class="cta ink" type="button" id="copyProof" data-i18n="copy_proof"></button>
+        <button class="btn-line" type="button" id="testReveal" data-i18n="test_reveal"></button>
+      </div>
+      <details class="proof"><summary data-i18n="proof"></summary><dl class="facts" id="facts"></dl></details>
+      <div class="foot">
+        <button class="cta ink" type="button" id="lockToVerify" data-i18n="lock_verify"></button>
+      </div>
+    </section>
+
+    <!-- VERIFY -->
+    <section class="screen" id="verify" aria-label="Vérifier">
+      <div class="top">
+        <button class="back" type="button" data-go="home"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="back_home"></span></button>
+        <div class="mark"><span class="app-icon" data-icon="26"></span><b lang="ar" style="font-size:24px">توثيق</b></div>
+      </div>
+      <h1 class="display" style="font-size:34px" data-i18n="verify_title"></h1>
+      <input class="field" id="vcode" placeholder="TWQ-XXXX" autocomplete="off" spellcheck="false" data-i18n-aria="code_label">
+      <label class="glass drop vdrop" id="vdrop" for="vfile">
+        <input type="file" id="vfile" data-i18n-aria="vdrop_t">
+        <div class="halo" aria-hidden="true">
+          <svg width="72" height="72" viewBox="0 0 72 72"><circle class="spin" cx="36" cy="36" r="33" fill="none" stroke="#E8C27A" stroke-width="1.5" stroke-dasharray="3 5"/><circle cx="36" cy="36" r="24" fill="rgba(232,194,122,.10)" stroke="#3A4170"/><path d="M28 36.5l5.5 5.5 11-11" fill="none" stroke="#E8C27A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="t" id="vname" data-i18n="vdrop_t"></span>
+        <span class="h" data-i18n="vdrop_h"></span>
+      </label>
+      <p class="ios-hint" id="iosHintV" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#E8C27A" stroke-width="1.8"/><path d="M12 11v5M12 8v.5" stroke="#E8C27A" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="ios_hint_v"></span></p>
+      <p class="err" id="verifyErr" role="alert"></p>
+      <div class="foot">
+        <button class="cta" type="button" id="verifyBtn"><span data-i18n="verify_btn"></span></button>
+      </div>
+    </section>
+
+    <!-- CONFIRM (the other person opened the share link) -->
+    <section class="screen" id="confirm" aria-label="Confirmer">
+      <div class="top">
+        <div class="mark"><span class="app-icon" data-icon="26"></span><b lang="ar" style="font-size:24px">توثيق</b></div>
+        <span class="status"><i></i><span data-i18n="c_chip"></span></span>
+      </div>
+      <div class="deal-head">
+        <div class="seal-wrap glowing" id="cSeal"></div>
+        <div class="deal-code ltr" id="cCode"></div>
+      </div>
+      <h1 class="display" style="font-size:30px" id="cTitle" data-i18n="c_title"></h1>
+      <p class="sub" style="margin-top:-8px" id="cSub" data-i18n="c_sub"></p>
+      <div class="glass" id="cText" hidden style="padding:18px 20px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.55;overflow-wrap:anywhere"></div>
+      <label class="glass drop vdrop" id="cdrop" for="cfile">
+        <input type="file" id="cfile" data-i18n-aria="c_drop">
+        <div class="halo" aria-hidden="true">
+          <svg width="72" height="72" viewBox="0 0 72 72"><circle class="spin" cx="36" cy="36" r="33" fill="none" stroke="#E8C27A" stroke-width="1.5" stroke-dasharray="3 5"/><circle cx="36" cy="36" r="24" fill="rgba(232,194,122,.10)" stroke="#3A4170"/><path d="M28 36.5l5.5 5.5 11-11" fill="none" stroke="#E8C27A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="t" id="cname" data-i18n="c_drop"></span>
+      </label>
+      <p class="err" id="cErr" role="alert"></p>
+      <div class="foot">
+        <button class="cta" type="button" id="cBtn"><span id="cBtnTxt" data-i18n="c_btn"></span></button>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section class="screen result" id="result" aria-label="Résultat">
+      <div class="top">
+        <button class="back" type="button" data-go="verify"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="verify_title"></span></button>
+        <span class="deal-meta ltr" id="resCode"></span>
+      </div>
+      <div class="verdict-head">
+        <div class="verdict-icon" id="resIcon"></div>
+        <h2 class="verdict-word" id="resWord"></h2>
+        <div class="verdict-alt" id="resAlt"></div>
+      </div>
+      <ul class="glass checks" id="resChecks"></ul>
+      <p class="ios-hint" id="iosRed" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#E8C27A" stroke-width="1.8"/><path d="M12 11v5M12 8v.5" stroke="#E8C27A" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="ios_red"></span></p>
+      <details class="vproof"><summary data-i18n="see_proof"></summary><div class="diff" id="resDiff"></div></details>
+      <div class="foot">
+        <button class="cta" type="button" data-go="verify" data-i18n="again"></button>
+      </div>
+    </section>
+
+    <!-- AL-KATIB -->
+    <section class="screen" id="katib" aria-label="Al-Kātib">
+      <div class="top">
+        <button class="back" type="button" data-go="home"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="back_home"></span></button>
+      </div>
+      <div class="katib-hero">
+        <span class="mascot idle" id="katibMascot"></span>
+        <div class="speech" aria-live="polite"><b data-i18n="katib_name"></b><span id="katibSpeech"></span></div>
+      </div>
+      <div class="chips" id="chips" role="group">
+        <button class="chip-btn" type="button" data-ex="car" data-i18n="ex_car"></button>
+        <button class="chip-btn" type="button" data-ex="loan" data-i18n="ex_loan"></button>
+        <button class="chip-btn" type="button" data-ex="phone" data-i18n="ex_phone"></button>
+      </div>
+      <textarea class="textbox" id="katibIn" data-i18n-aria="katib_sub" dir="auto">Salam, nkri sayarti l Ahmed 3 iyam b 15000 MRU, yrajja3ha bel plein</textarea>
+      <button class="cta" type="button" id="draftBtn" data-i18n="draft_btn"></button>
+      <ol class="glass steps-live" id="kSteps"></ol>
+      <div class="glass agreement" id="agreement"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- TABLE WALL (laptop at the event) -->
+<div class="wall" id="wall" aria-label="Écran de la table">
+  <div class="wall-inner">
+    <div>
+      <button class="wall-exit" type="button" id="wallExit">← retour à l'application</button>
+      <div class="wall-brand"><span class="app-icon" data-icon="64"></span><div><b lang="ar">توثيق</b><br><i>TAWTHEEQ</i></div></div>
+      <h1>Essayez de <em>tromper</em> Tawtheeq.</h1>
+      <p class="ar" lang="ar" dir="rtl">حاول أن تخدع توثيق.</p>
+      <div class="wall-join">
+        <div class="wall-qr" id="wallQr" aria-label="QR vers l'application"></div>
+        <div class="or"><span>Scannez, ou ouvrez</span><b class="ltr" id="wallUrl"></b><span>Sans compte. Sans application.</span></div>
+      </div>
+      <ol class="wall-steps">
+        <li><div>Photographiez cette table<small>صوّر هذه الطاولة</small></div></li>
+        <li><div>Scellez la photo, puis modifiez-la<small>Filtre, recadrage, un seul pixel…</small></div></li>
+        <li><div>Vérifiez. Tawtheeq vous attrapera.<small>تحقّق، وسيكشفك توثيق</small></div></li>
+      </ol>
+      <div class="verse">
+        <q>وَلْيَكْتُب بَّيْنَكُمْ كَاتِبٌ بِالْعَدْلِ</q>
+        <span>« Qu'un scribe l'écrive entre vous, avec justice. » Al-Baqara 282</span>
+      </div>
+    </div>
+    <div class="wall-right">
+      <div class="zero">
+        <div class="n ltr" id="wSuccess">0</div>
+        <div class="l"><b>fraudes réussies</b><span>Personne n'a encore réussi à faire passer un fichier modifié.</span></div>
+      </div>
+      <div class="stats">
+        <div class="stat red"><div class="n ltr" id="wCaught">0</div><span>fraudes détectées</span></div>
+        <div class="stat green"><div class="n ltr" id="wIntact">0</div><span>fichiers intacts</span></div>
+        <div class="stat"><div class="n ltr" id="wSeals">0</div><span>sceaux · pronostics</span></div>
+      </div>
+      <div class="feed">
+        <div class="feed-h"><span>Activité · النشاط</span><span class="live"><i></i>EN DIRECT</span></div>
+        <ul id="wFeed"></ul>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
