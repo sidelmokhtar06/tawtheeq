@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#0A0D1C">
 <link rel="icon" type="image/png" href="/icon-32.png">
 <link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tawtheeq">
 <title>Tawtheeq · توثيق</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Reem+Kufi:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 </head>
@@ -13,14 +16,6 @@
 
 
 <div class="stage">
-  <aside class="index" aria-label="Écrans du prototype">
-    <div style="display:flex;gap:14px;align-items:center"><span class="app-icon" data-icon="64"></span><div><h2>توثيق</h2><div class="latin" style="margin-top:10px">TAWTHEEQ</div></div></div>
-    <div class="icon-card"><span class="app-icon" data-icon="40"></span><p>L'icône : un cachet de cire d'or, frappé du <b style="color:var(--gold)">khatam</b> (خاتم, « sceau »), l'étoile à huit branches des sceaux arabes.</p></div>
-    <p>Choisissez une vraie photo : votre navigateur calcule sa vraie empreinte SHA-256 et dessine un sceau unique. Vérifiez ensuite la même photo, puis une autre.</p>
-    <nav id="index"></nav>
-    <div class="note">Tout est réel : l'empreinte est calculée sur votre appareil, seuls les 64 caractères vont dans Supabase.</div>
-  </aside>
-
   <main class="device" id="device" dir="ltr" lang="fr">
     <div class="flash" id="flash"></div>
     <div class="toast" id="toast" role="status"></div>

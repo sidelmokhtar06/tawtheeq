@@ -229,16 +229,6 @@ import QRCode from 'qrcode';
 
   // ---------- navigation (also reachable by #hash, e.g. #result or #table) ----------
   const SCREENS = [['home', 'Sceller'], ['verify', 'Vérifier'], ['katib', 'Al-Kātib'], ['table', 'Écran de la table']];
-  const nav = $('index');
-  SCREENS.forEach(([id, label], i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.innerHTML = '<span>' + String(i + 1).padStart(2, '0') + '</span>' + label;
-    b.dataset.to = id;
-    b.addEventListener('click', () => jump(id));
-    nav.appendChild(b);
-  });
-  if (matchMedia('(min-width:860px)').matches) $('device').classList.add('framed');
 
   function show(id) {
     state.current = id;
@@ -249,7 +239,6 @@ import QRCode from 'qrcode';
       s.setAttribute('aria-hidden', on ? 'false' : 'true');
       if (on) s.scrollTop = 0;
     });
-    nav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-current', b.dataset.to === id ? 'true' : 'false'));
   }
   async function ensureDeal() {
     if (!state.deal) await makeDeal(await sha256Text('exemple remise voiture'), 'remise_voiture.jpg', 'remise');
@@ -856,7 +845,6 @@ import QRCode from 'qrcode';
   function wallEvent() { if (document.body.classList.contains('wallmode')) refreshWall(); }
   function openWall() {
     document.body.classList.add('wallmode');
-    nav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-current', b.dataset.to === 'table' ? 'true' : 'false'));
     drawQR($('wallQr'), 190, APP_URL);
     $('wallUrl').textContent = (location.host + location.pathname).replace(/\/$/, '');
     $('wFeed').innerHTML = '<li><span></span><span>Chargement…</span><time></time></li>';
@@ -965,3 +953,7 @@ import QRCode from 'qrcode';
     }
   })();
 })();
+
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
