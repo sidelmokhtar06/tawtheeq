@@ -239,6 +239,10 @@ import QRCode from 'qrcode';
   }
   $('langBtn').addEventListener('click', () => { lang = other(); applyLang(); });
 
+  // Android shows a sound recorder (microphone permission) when a file input accepts anything.
+  // Listing the real types removes it. iPhone keeps no filter so photos stay original files.
+  if (!isIOS) ['file', 'vfile', 'cfile'].forEach((id) => $(id).setAttribute('accept', 'image/*,application/*,text/*'));
+
   // ---------- install (PWA): Chrome/Android get the real prompt, iPhone gets the Share hint ----------
   const installBtn = $('installBtn');
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
